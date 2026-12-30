@@ -1,7 +1,7 @@
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
 
-const stars = ref(0)
+const stars = ref<number>(0)
 </script>
 
 <template>

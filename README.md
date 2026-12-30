@@ -3,7 +3,7 @@
 Web belajar interaktif berbasis gamifikasi untuk anak TK, dirancang untuk **Smart TV** dan **tablet**.
 
 ## Tech Stack
-- **Vue 3** + **Vite**
+- **Vue 3** + **TypeScript** + **Vite**
 - **Tailwind CSS**
 - **Pinia** & **Vue Router**
 - **Howler.js**

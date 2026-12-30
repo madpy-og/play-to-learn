@@ -21,7 +21,8 @@ npm run dev
 ```
 
 Perintah lainnya:
-- `npm run build` — build production ke folder `dist/`
+- `npm run type-check` — pengecekan tipe TypeScript (`vue-tsc --noEmit`)
+- `npm run build` — type-check + build production ke folder `dist/`
 - `npm run preview` — melihat hasil build production secara lokal
 
 ---
@@ -124,9 +125,9 @@ Gunakan format:
 
 ## 4. Standar Kode (Vue 3 & Tailwind CSS)
 
-- Gunakan **Composition API** dengan `<script setup>`.
+- Gunakan **Composition API** dengan `<script setup lang="ts">` dan TypeScript.
 - Gunakan **PascalCase** untuk nama file komponen & view (contoh: `GameCard.vue`, `HomeView.vue`).
-- Gunakan **kebab-case** untuk nama file aset, data, dan utilitas (contoh: `tebak-angka.js`, `sfx-benar.mp3`).
+- Gunakan **kebab-case** untuk nama file aset, data, dan utilitas (contoh: `tebak-angka.ts`, `sfx-benar.mp3`).
 - Utamakan utility class **Tailwind CSS**; hindari CSS kustom kecuali untuk animasi khusus yang tidak tersedia di Tailwind.
 - Simpan progres pemain (bintang, stiker, status mute audio) melalui **Pinia store** yang terhubung ke `localStorage`, bukan memanggil `localStorage` secara acak di banyak komponen.
 
@@ -146,9 +147,9 @@ Setiap fitur atau mini-game baru **wajib** mengikuti aturan berikut:
 
 ## 6. Panduan Menambah Mini-Game Baru
 
-1. Tambahkan konfigurasi soal/level di `src/data/<nama-game>.js`.
+1. Tambahkan konfigurasi soal/level di `src/data/<nama-game>.ts`.
 2. Buat halaman game di `src/views/<NamaGame>View.vue` (pecah komponen kecil ke `src/components/` bila perlu).
-3. Daftarkan route baru di [src/router/index.js](file:///Users/maddaathiarahman/Developer/web/tk-nadzifah/play-to-learn/src/router/index.js).
+3. Daftarkan route baru di [src/router/index.ts](file:///Users/maddaathiarahman/Developer/web/tk-nadzifah/play-to-learn/src/router/index.ts).
 4. Hubungkan tombol masuknya dari halaman utama ([HomeView.vue](file:///Users/maddaathiarahman/Developer/web/tk-nadzifah/play-to-learn/src/views/HomeView.vue)).
 5. Sambungkan pemberian bintang/reward ke Pinia store.
 
