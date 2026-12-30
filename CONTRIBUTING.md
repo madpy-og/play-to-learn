@@ -46,9 +46,24 @@ src/
 ## 3. Alur Kerja Git, Penamaan Commit, & Pull Request (PR)
 
 ### A. Aturan Branching
-- Branch `main` harus selalu dalam kondisi stabil dan bisa di-build (`npm run build` sukses). **Jangan push langsung ke `main`** jika perubahan berupa fitur atau perbaikan besar; gunakan branch terpisah lalu buat PR.
-- Selalu buat branch baru dari `main` terbaru (`git checkout main && git pull origin main`).
-- Gunakan huruf kecil dan tanda hubung (`kebab-case`) dengan format `<tipe>/<deskripsi-singkat>`:
+
+1. **Branch Permanen (`main` & `staging`):**
+   - `main` — branch produksi yang selalu stabil, bebas error, lolos `npm run build`, dan siap dipakai di Smart TV / tablet TK.
+   - `staging` — branch integrasi & uji coba bersama sebelum rilis ke `main`.
+   - **Dilarang push langsung ke `main` maupun `staging`**; semua perubahan masuk melalui Pull Request (PR).
+2. **Aturan Membuat Branch Kerja Baru:**
+   - Selalu buat branch dari `staging` terbaru:
+     ```bash
+     git checkout staging && git pull origin staging
+     git checkout -b <tipe>/<deskripsi-singkat>
+     ```
+   - **1 branch = 1 tujuan:** hindari mencampur beberapa fitur atau perbaikan yang tidak berhubungan dalam satu branch.
+   - Gunakan huruf kecil (`lowercase`) dan tanda hubung `-` (`kebab-case`), tanpa spasi atau underscore `_`.
+3. **Alur Rilis & Menjaga Branch Tetap Bersih:**
+   - Branch kerja (`feat/*`, `fix/*`, dll.) di-PR ke **`staging`** terlebih dahulu untuk diuji.
+   - Jika `staging` sudah ada update baru saat Anda sedang mengerjakan branch, sinkronkan dulu (`git fetch origin && git merge origin/staging`) sebelum membuat PR.
+   - Setelah PR di-**Squash and merge** ke `staging`, **hapus branch kerja** di GitHub dan di lokal (`git branch -d <nama-branch>`).
+   - Ketika fitur di `staging` sudah teruji aman, buat PR dari **`staging` → `main`** untuk rilis produksi (jangan hapus branch `staging` setelah merge).
 
 | Tipe Branch | Kegunaan | Contoh |
 | :--- | :--- | :--- |
@@ -105,10 +120,10 @@ Gunakan format:
    ```bash
    git push -u origin feat/nama-fitur
    ```
-3. **Buat PR ke branch `main`:**
-   - Buka repository di GitHub lalu klik **Compare & pull request**, **atau** gunakan GitHub CLI:
+3. **Buat PR ke branch `staging`:**
+   - Buka repository di GitHub lalu klik **Compare & pull request** (pastikan base branch adalah `staging`), **atau** gunakan GitHub CLI:
      ```bash
-     gh pr create --base main --head feat/nama-fitur
+     gh pr create --base staging --head feat/nama-fitur
      ```
 4. **Aturan Judul & Isi PR:**
    - **Judul PR** mengikuti format commit, misalnya: `feat: tambah mini-game tebak huruf`
@@ -117,9 +132,9 @@ Gunakan format:
      - **Cara mengetes:** langkah mencoba di browser (Smart TV 16:9 / tablet)
      - **Screenshot / Screen Recording:** *(wajib dilampirkan jika ada perubahan tampilan UI)*
 5. **Review & Merge:**
-   - Pastikan tidak ada konflik dengan `main` dan checklist di bagian 8 sudah terpenuhi.
-   - Disarankan menggunakan **Squash and merge** (atau **Merge pull request** jika histori commit per langkah perlu dipertahankan).
-   - Setelah di-merge, **hapus branch** di GitHub dan lokal (`git branch -d feat/nama-fitur`) agar daftar branch tetap bersih.
+   - Pastikan tidak ada konflik dengan `staging` dan checklist di bagian 8 sudah terpenuhi.
+   - Untuk PR branch kerja → `staging`, gunakan **Squash and merge**, lalu **hapus branch kerja** di GitHub dan lokal (`git branch -d feat/nama-fitur`).
+   - Untuk PR rilis `staging` → `main`, gunakan **Merge pull request** agar histori rilis tetap sinkron (dan **jangan** hapus branch `staging`).
 
 ---
 
