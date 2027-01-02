@@ -1,234 +1,384 @@
 # PRODUCT REQUIREMENTS DOCUMENT (PRD)
 
-## Play to Learn (Nama Sementara)
+## Play to Learn _(Nama Sementara)_
 
-**STATUS: DRAFT SEMENTARA**
+**STATUS: DRAFT `v0.3` — LOCKED ARSITEKTUR 3 PAKET, XENDIT & SCHEMA**
 
-|                     |                                                                            |
-| ------------------- | -------------------------------------------------------------------------- |
-| **Nama Produk**     | Play to Learn _(nama sementara — nama merek final masih dalam pembahasan)_ |
-| **Versi Dokumen**   | v0.1                                                                       |
-| **Disusun oleh**    | Tim Pengembang (Internal)                                                  |
-| **Untuk**           | Pemilik Proyek / Pengelola TK Nadzifah & Calon Pembeli Layanan (Klien)     |
-| **Tanggal**         | 31 Desember 2026                                                           |
-| **Dokumen Terkait** | `DESIGN.md`, `AGENTS.md`, `CONTRIBUTING.md`, Template PRD                  |
+| | |
+| --- | --- |
+| **Nama Produk** | Play to Learn _(nama sementara — nama merek final masih dalam pembahasan)_ |
+| **Versi Dokumen** | `v0.3` *(Menambahkan ERD final, constraint anti-duplikat, aturan anti-double-extend Xendit, & alur data)* |
+| **Disusun oleh** | Tim Pengembang (Internal) |
+| **Untuk** | Pemilik Proyek / Pengelola TK Nadzifah & Calon Pembeli Layanan (Sekolah & Keluarga) |
+| **Tanggal** | 2 Januari 2027 |
+| **Dokumen Terkait** | [`DESIGN.md`](./DESIGN.md), [`AGENTS.md`](./AGENTS.md), [`CONTRIBUTING.md`](./CONTRIBUTING.md), [`docs/asset-brief.md`](./docs/asset-brief.md), [`docs/game-catalog.md`](./docs/game-catalog.md) |
 
 ---
 
 # 1. Ringkasan Produk (Overview)
 
-Saat ini proses belajar sambil bermain di tingkat TK/PAUD membutuhkan media interaktif yang mampu menarik perhatian anak tanpa membuat mereka bosan dengan metode konvensional, sekaligus mudah dioperasikan di layar besar kelas seperti Smart TV maupun perangkat tablet/mobile. Di sisi lain, apabila media belajar ini ditawarkan sebagai layanan kepada sekolah atau pelanggan lain, pengelola membutuhkan saluran informasi publik untuk memperkenalkan produk serta alat pemantauan pelanggan yang masih belum terpusat.
+Saat ini proses belajar sambil bermain di tingkat TK/PAUD membutuhkan media interaktif yang mampu menarik perhatian anak tanpa membuat mereka bosan dengan metode konvensional, sekaligus mudah dioperasikan di layar besar kelas seperti **Smart TV** maupun **tablet/mobile** di rumah.
 
-Solusi yang akan dibangun adalah ekosistem aplikasi edukasi interaktif berbasis web dengan **3 layer utama**: **(1) Landing Page** pada domain utama untuk menjelaskan produk dan menarik calon pelanggan, **(2) Web Utama Game Interaktif** pada subdomain terpisah yang berisi permainan edukasi ramah anak berbasis gamifikasi, serta **(3) Halaman Admin** untuk memantau data customer/pembeli layanan. Pengembangan fitur khusus untuk guru disiapkan sebagai pengembangan lanjutan pada fase berikutnya setelah ketiga layer utama berjalan.
-
-# 2. Tujuan & Sasaran (Goals)
-
-- Menyediakan halaman informasi publik (Landing Page) yang jelas untuk memperkenalkan produk kepada calon pelanggan (sekolah/TK maupun orang tua).
-- Menyediakan media belajar interaktif berbasis gamifikasi yang menyeluruh — tidak hanya akademik (membaca & berhitung), tetapi juga menstimulasi perkembangan kognitif, bahasa, kreativitas, sosial-emosional, serta motorik anak.
-- Memusatkan pemantauan data customer/pembeli layanan dalam satu panel Admin agar pengelolaan layanan lebih tertata dan mudah dilacak.
-- Membangun fondasi arsitektur 3 layer yang terpisah berdasarkan peran sehingga mudah dikembangkan menuju fitur manajemen guru pada fase lanjutan.
-- Memberikan pengalaman belajar positif tanpa hukuman keras (menggunakan umpan balik lembut dan sistem hadiah bintang/piala).
-
-# 3. Pengguna & Peran (Users & Roles)
-
-- **Calon Pelanggan / Pengunjung Publik :** mengakses Landing Page untuk memahami konsep produk, fitur, dan informasi layanan sebelum membeli atau mendaftar.
-- **Customer / Akun Sekolah (Pembeli Layanan) :** sekolah/TK yang membeli layanan dan memperoleh satu akun sekolah untuk digunakan pada perangkat belajar (Smart TV / tablet kelas).
-- **Anak / Pemain (Usia TK / ~4–6 tahun, pengembangan hingga 4–9 tahun) :** pengguna akhir yang langsung bermain mini-game di bawah akun sekolah menggunakan label default (`Player 1`, `Player 2`, dst.) atau nama opsional yang diinput sebelum mulai bermain.
-- **Admin :** pengelola sistem yang mengakses Halaman Admin untuk memantau daftar customer/akun sekolah, status layanan/pembelian, serta data pelanggan secara terpusat.
-- **Guru _(Fase Lanjutan)_ :** pendidik yang nantinya akan memiliki halaman khusus pada fase pengembangan lanjutan.
-
-# 4. Ruang Lingkup (Scope)
-
-## 4.1 Termasuk (MVP)
-
-- **Layer 1 — Landing Page (Domain Utama):** halaman pengenalan produk, penjelasan keunggulan & fitur utama, pratinjau tampilan/kategori game, serta tombol/tautan menuju Web Utama dan kontak pemesanan/pendaftaran.
-- **Layer 2 — Web Utama Game Interaktif (Subdomain Terpisah):** menggunakan **akun sekolah** (tanpa fitur profil anak permanen); setelah aktif, anak/guru bisa langsung bermain menggunakan label `Player 1`, `Player 2`, dst. atau menginput nama secara opsional untuk **leaderboard seru-seruan**. Mencakup alur awal (splash & beranda), **5 kategori perkembangan anak** (_Cognitive Development_, _Language & Literacy_, _Numeracy_, _Creativity & Imagination_, dan _Social & Emotional Development_), pilih level, umpan balik ramah anak, jeda, hasil, hadiah dasar (bintang, stiker, piala), leaderboard hiburan, dan pengaturan suara.
-- **Layer 3 — Halaman Admin:** autentikasi Admin, dashboard ringkasan pelanggan, daftar customer/pembeli layanan, detail pelanggan, dan pencatatan/pemantauan status layanan customer.
-
-## 4.2 Di Luar Lingkup Awal / Fase Lanjutan
-
-Fitur-fitur berikut sengaja ditunda dan tidak dikerjakan pada MVP (detail dijelaskan pada **Bab 11**):
-
-- Profil anak permanen dan fitur monitoring/penilaian perkembangan per anak di Halaman Admin maupun Guru.
-- Halaman khusus Guru (dashboard kelas, manajemen aktivitas, laporan perkembangan anak).
-- Integrasi payment gateway otomatis untuk pembelian layanan.
-- Mode Main Bareng (2–4 pemain secara real-time daring).
-- Sinkronisasi progres bermain lintas perangkat secara cloud.
-- Aplikasi native Android/iOS (MVP berbasis web browser).
-
-# 5. Asumsi & Batasan (Assumptions & Constraints)
-
-- **Pemisahan Layer via Subdomain _(Asumsi)_:** Landing Page berada di domain utama (mis. `namaproduk.tld`), Web Utama Game Interaktif berada di subdomain berbeda (mis. `play.namaproduk.tld` atau `app.namaproduk.tld`), dan Halaman Admin dapat ditempatkan di subdomain terpisah (mis. `admin.namaproduk.tld`) atau path terlindungi.
-- **Stack Frontend Web Utama _(Kondisi Repo Saat Ini)_:** Web Utama Game Interaktif telah disiapkan menggunakan **Vue 3 + TypeScript + Vite + Tailwind CSS v4** dengan aset grafis diolah dari FigCraft.
-- **Stack Landing Page, Admin & Backend _(Asumsi)_:** Teknologi backend, database, serta framework untuk Landing Page dan Halaman Admin belum dikunci; diasumsikan akan menggunakan layanan backend terpusat dengan REST API ketika data customer mulai disimpan secara persisten.
-- **Penyimpanan Skor & Leaderboard Lokal _(Asumsi)_:** Pada tahap awal, skor, bintang, stiker, dan daftar leaderboard seru-seruan disimpan di `localStorage` browser perangkat agar game tetap ringan dan bisa langsung dimainkan di Smart TV/tablet tanpa beban pencatatan profil anak ke server.
-- **Input Nama Hanya untuk Hiburan _(Batasan)_:** Nama yang diinput sebelum bermain (`Player 1`, `Player 2`, atau nama kustom) **tidak** digunakan sebagai identitas permanen dan **tidak** dipakai untuk pemantauan di Halaman Admin maupun Guru.
-- **Pendekatan Desain Ramah Anak _(Batasan)_:** Target sentuh besar (`≥ 64×64 px` untuk Smart TV / tablet dan minimal `48×48 px` pada mobile), minim ketergantungan `:hover`, instruksi singkat dengan ikon serta panduan audio, dan tanpa layar "Game Over" yang menakutkan.
-- **Proses Aktivasi Pembelian Manual _(Asumsi Awal)_:** Sebelum payment gateway diputuskan, pencatatan pembelian dan aktivasi status customer di Halaman Admin diasumsikan dapat dilakukan secara manual oleh Admin.
-- **Keterbatasan Aset & Nama Brand _(Batasan)_:** Aset maskot utama (**maskot pensil**, 48 pose / 8 kategori di `01 - Design System` FigCraft) sudah tersedia. Nama produk definitif belum ditentukan, sehingga seluruh penamaan pada Landing Page, subdomain, dan UI masih menggunakan nama sementara hingga ditetapkan.
-
-# 6. Kebutuhan Fungsional (Functional Requirements)
-
-## 6.1 Pengunjung — Landing Page (Layer 1)
-
-| **ID**    | **Kebutuhan Fungsional**                                                                                     | **Prioritas** |
-| --------- | ------------------------------------------------------------------------------------------------------------ | ------------- |
-| **LND-1** | Pengunjung dapat melihat penjelasan produk, manfaat utama bagi anak/TK, dan ringkasan cara kerja layanan.    | **Wajib**     |
-| **LND-2** | Pengunjung dapat melihat pratinjau kategori atau contoh mini-game interaktif beserta tampilan maskot.        | **Wajib**     |
-| **LND-3** | Pengunjung dapat menekan tombol ajakan (CTA) untuk menuju Web Utama Game Interaktif pada subdomain terpisah. | **Wajib**     |
-| **LND-4** | Pengunjung dapat mengakses informasi kontak/pendaftaran untuk membeli atau memesan layanan.                  | **Wajib**     |
-| **LND-5** | Sistem menampilkan tampilan yang responsif di perangkat desktop, tablet, dan mobile.                         | **Penting**   |
-| **LND-6** | Pengunjung dapat melihat daftar paket layanan/harga dan pertanyaan umum (FAQ).                               | **Penting**   |
-
-## 6.2 Pemain / Akun Sekolah — Awal & Navigasi Utama (Layer 2)
-
-| **ID**    | **Kebutuhan Fungsional**                                                                                                                                                                                                                              | **Prioritas** |
-| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| **GAM-1** | Sistem menampilkan layar Splash dengan maskot dan indikator loading saat aset permainan dimuat.                                                                                                                                                       | **Wajib**     |
-| **GAM-2** | Sekolah dapat masuk menggunakan **akun sekolah** pada perangkat agar Web Utama Game Interaktif siap dipakai bermain.                                                                                                                                  | **Wajib**     |
-| **GAM-3** | Pemain dapat langsung memulai permainan dengan label default (`Player 1`, `Player 2`, dst.) tanpa harus membuat profil anak terlebih dahulu.                                                                                                          | **Wajib**     |
-| **GAM-4** | Pemain atau guru dapat secara opsional menginput nama sementara sebelum memulai permainan untuk ditampilkan saat sesi bermain dan pada leaderboard seru-seruan.                                                                                       | **Penting**   |
-| **GAM-5** | Sistem menampilkan Beranda yang memuat nama pemain aktif (default `Player 1` atau nama opsional), total bintang, daftar tugas harian, kartu permainan unggulan, tantangan harian, dan kategori belajar.                                               | **Wajib**     |
-| **GAM-6** | Pemain dapat membuka halaman Kategori yang terbagi ke dalam 5 domain perkembangan (_Cognitive Development_, _Language & Literacy_, _Numeracy_, _Creativity & Imagination_, dan _Social & Emotional Development_) dan memilih permainan yang tersedia. | **Wajib**     |
-| **GAM-7** | Pemain dapat memilih level permainan (dengan status terbuka, selesai beserta bintang, dan terkunci).                                                                                                                                                  | **Wajib**     |
-| **GAM-8** | Sistem menyediakan tombol audio/suara pada instruksi utama agar anak yang belum lancar membaca tetap dapat bermain mandiri.                                                                                                                           | **Wajib**     |
-| **GAM-9** | Pemain dapat mengakses Pengaturan dasar (suara latar, efek suara, keluar/ganti akun sekolah).                                                                                                                                                         | **Penting**   |
-
-## 6.3 Pemain — Mini-Game, Hadiah & Leaderboard (Layer 2)
-
-| **ID**    | **Kebutuhan Fungsional**                                                                                                                                                                                     | **Prioritas** |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------- |
-| **PLY-1** | Pemain dapat memainkan mini-game dari 5 kategori perkembangan anak (**Cognitive Development**, **Language & Literacy**, **Numeracy**, **Creativity & Imagination**, dan **Social & Emotional Development**). | **Wajib**     |
-| **PLY-2** | Sistem memberikan umpan balik visual dan audio yang positif untuk jawaban benar, serta dorongan lembut (_"Yuk coba lagi!"_) untuk jawaban belum tepat tanpa layar "Game Over".                               | **Wajib**     |
-| **PLY-3** | Pemain dapat menjeda permainan (overlay jeda: Lanjut, Ulangi, Kembali ke Beranda).                                                                                                                           | **Wajib**     |
-| **PLY-4** | Sistem menampilkan layar Hasil Permainan berisi skor, perolehan 1–3 bintang, serta tombol Main Lagi atau Level Berikutnya.                                                                                   | **Wajib**     |
-| **PLY-5** | Sistem menyimpan progres bermain (bintang, level terbuka, stiker) dan skor leaderboard di perangkat (`localStorage`).                                                                                        | **Wajib**     |
-| **PLY-6** | Pemain dapat melihat **leaderboard seru-seruan** berdasarkan skor permainan yang menampilkan `Player 1`/`Player 2` atau nama opsional yang diinput (bukan untuk monitoring Admin/Guru).                      | **Penting**   |
-| **PLY-7** | Pemain dapat melihat Koleksi Stiker dan rak Piala/Pencapaian yang diperoleh.                                                                                                                                 | **Penting**   |
-| **PLY-8** | Sistem menyediakan kontrol audio mini player (sebelumnya, putar/jeda, berikutnya, progress bar).                                                                                                             | **Penting**   |
-
-**Cakupan 5 Kategori Mini-Game (tidak hanya berfokus pada akademik, tetapi juga sosial, emosional, motorik, dan kreativitas):**
-
-| **Kategori**                                            | **Fokus Stimulasi**                    | **Contoh Aktivitas / Mini-Game**                                                                                                                               |
-| ------------------------------------------------------- | -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **A. Cognitive Development**                            | Berpikir & pemecahan masalah           | Mencocokkan bentuk dan warna; mengelompokkan objek berdasarkan kategori; melanjutkan pola; puzzle sederhana; mengurutkan objek berdasarkan ukuran.             |
-| **B. Language & Literacy**                              | Bahasa & literasi awal                 | Mengenal huruf dan bunyinya; menyusun huruf menjadi kata sederhana; mengenali nama benda; mendengarkan cerita interaktif; menebak objek berdasarkan deskripsi. |
-| **C. Numeracy**                                         | Pemahaman matematika dasar             | Mengenal angka; menghitung benda; membandingkan jumlah; konsep lebih besar dan lebih kecil; operasi matematika sangat sederhana sesuai usia.                   |
-| **D. Creativity & Imagination**                         | Kreativitas, imajinasi & motorik halus | Mewarnai objek; menyusun bentuk menjadi bangunan; membuat cerita sederhana; mengenali kombinasi warna; aktivitas menggambar bebas.                             |
-| **E. Social & Emotional Development** _(Pembeda Utama)_ | Sosial, empati & perilaku positif      | Mengenali ekspresi emosi; memilih respons ketika teman sedih; belajar berbagi; mengenali perilaku baik; permainan kerja sama antaranak.                        |
-
-## 6.4 Admin — Autentikasi & Dashboard (Layer 3)
-
-| **ID**    | **Kebutuhan Fungsional**                                                                                                                                | **Prioritas** |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| **ADM-1** | Admin dapat masuk (login) dan keluar (logout) menggunakan kredensial yang terlindungi.                                                                  | **Wajib**     |
-| **ADM-2** | Sistem menampilkan dashboard ringkasan berupa total customer, jumlah customer aktif, dan customer yang menunggu aktivasi atau berakhir masa layanannya. | **Wajib**     |
-| **ADM-3** | Admin dapat membatasi akses halaman Admin sehingga hanya pengguna dengan peran Admin yang dapat membuka data customer.                                  | **Wajib**     |
-
-## 6.5 Admin — Pemantauan Customer & Pembelian (Layer 3)
-
-| **ID**    | **Kebutuhan Fungsional**                                                                                                                    | **Prioritas** |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ------------- |
-| **CUS-1** | Admin dapat melihat daftar customer/pembeli layanan beserta nama, jenis (sekolah/individu), kontak, tanggal pembelian, dan status layanan.  | **Wajib**     |
-| **CUS-2** | Admin dapat mencari dan memfilter daftar customer berdasarkan nama, status layanan, atau paket.                                             | **Wajib**     |
-| **CUS-3** | Admin dapat menambahkan atau memperbarui data customer serta mengubah status layanan (mis. `"Menunggu Aktivasi"`, `"Aktif"`, `"Nonaktif"`). | **Wajib**     |
-| **CUS-4** | Admin dapat melihat detail profil customer dan riwayat pembelian/langganannya.                                                              | **Penting**   |
-| **CUS-5** | Admin dapat mengekspor daftar data customer ke format spreadsheet/CSV untuk kebutuhan administrasi.                                         | **Fase 2**    |
-
-# 7. Alur Pengguna Utama (Key User Flows)
-
-## 7.1 Pengunjung Mengenal & Mengakses Produk dari Landing Page
-
-1. Pengunjung membuka Landing Page pada domain utama.
-2. Pengunjung membaca ringkasan produk, fitur, dan pratinjau permainan interaktif.
-3. Jika ingin mencoba langsung, pengunjung menekan CTA `"Main Sekarang"` dan diarahkan ke Web Utama Game Interaktif pada subdomain terpisah.
-4. Jika ingin membeli/memesan layanan, pengunjung menekan tombol kontak/pendaftaran untuk melanjutkan proses bersama tim pengelola.
-
-## 7.2 Bermain Mini-Game di Web Utama (Akun Sekolah)
-
-1. Pengguna membuka Web Utama Game Interaktif pada subdomain game (menggunakan akun sekolah yang sudah aktif di perangkat) dan melihat layar Splash (status `"Memuat Aset"`).
-2. Pengguna masuk ke Beranda dan bisa langsung mulai bermain sebagai `Player 1` (atau `Player 2`, dst.).
-3. Jika diinginkan, pemain/guru menginput nama sementara sebelum permainan dimulai.
-4. Pemain memilih kategori atau kartu permainan unggulan, lalu memilih level yang terbuka dan bermain dengan bantuan instruksi suara; jika benar muncul perayaan bintang, jika belum tepat muncul dorongan lembut untuk mencoba lagi.
-5. Setelah soal selesai, sistem menampilkan layar Hasil Permainan, menyimpan perolehan bintang/stiker ke perangkat, serta mencatat skor pada **leaderboard seru-seruan**.
-
-## 7.3 Admin Memantau & Mengaktifkan Customer Baru
-
-1. Admin membuka Halaman Admin dan melakukan login.
-2. Sistem menampilkan dashboard ringkasan customer beserta status layanan.
-3. Admin menambahkan data customer pembeli baru (status `"Menunggu Aktivasi"`) atau mencari customer dari daftar.
-4. Setelah pembayaran/konfirmasi diverifikasi, Admin membuka detail customer dan mengubah status layanan menjadi `"Aktif"`.
-5. Admin memantau masa aktif atau status layanan customer secara berkala melalui filter daftar customer.
-
-## 7.4 Penanganan Kegagalan Koneksi / Pembatalan
-
-1. Apabila koneksi terputus saat memuat data customer di Halaman Admin, sistem menampilkan pesan peringatan ramah beserta tombol `"Coba Lagi"`.
-2. Apabila Admin membatalkan perubahan data customer atau menekan tombol batal pada form, sistem tidak menyimpan perubahan dan kembali ke daftar customer sebelumnya.
-3. Apabila aset/audio gagal dimuat di Web Utama, sistem menampilkan indikator loading/retry tanpa membuat aplikasi terkunci atau memunculkan pesan teknis yang membingungkan anak.
-
-# 8. Model Data (High-Level)
-
-| **Entitas**           | **Field Utama**                                                                                                                    | **Keterangan**                                                                                                                                       |
-| --------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **admin_user**        | `id`, `name`, `email`, `password_hash`, `role`, `created_at`                                                                       | Akun pengelola yang memiliki akses ke Halaman Admin.                                                                                                 |
-| **customer**          | `id`, `name`, `customer_type`, `contact_name`, `email`, `phone`, `institution_name`, `status`, `notes`, `created_at`, `updated_at` | Data pembeli layanan (sekolah/TK atau orang tua).                                                                                                    |
-| **subscription**      | `id`, `customer_id`, `plan_name`, `price`, `payment_status`, `started_at`, `expired_at`, `verified_by`                             | Riwayat pembelian/langganan layanan tiap customer.                                                                                                   |
-| **leaderboard_entry** | `id`, `display_name`, `game_key`, `score`, `stars_earned`, `played_at`, `[school_account_id]`                                      | Catatan skor untuk leaderboard seru-seruan; `display_name` default `"Player 1"` atau nama opsional yang diinput (bukan untuk monitoring Admin/Guru). |
-| **game_progress**     | `id`, `game_key`, `category_key`, `level`, `stars_earned`, `completed_at`                                                          | Catatan level terbuka dan bintang pada perangkat (`localStorage`).                                                                                   |
-| **reward_item**       | `id`, `type`, `item_key`, `unlocked_at`                                                                                            | Stiker atau piala yang sudah dibuka pada perangkat.                                                                                                  |
-| **teacher_account**   | `[id]`, `[customer_id]`, `[name]`, `[email]`, `[class_assigned]`                                                                   | Entitas akun guru untuk Fase Lanjutan.                                                                                                               |
-
-**Catatan:** field dalam `[tanda kurung siku]` merupakan bagian dari fitur usulan/Fase Lanjutan (Bab 11).
-
-# 9. Kebutuhan Non-Fungsional (Non-Functional Requirements)
-
-- **Responsivitas & Multi-Perangkat :** Web Utama nyaman dioperasikan pada Smart TV (landscape 16:9 / 4:3) dan tablet (landscape), serta responsif untuk mobile portrait (390×844); Landing Page dan Halaman Admin responsif pada desktop maupun mobile.
-- **Keamanan & Hak Akses :** Halaman Admin wajib dilindungi autentikasi dan otorisasi peran sehingga data customer tidak dapat diakses publik atau dari subdomain game.
-- **Ramah Anak & Aksesibilitas :** kontras teks isi minimal 4.5:1 dan teks besar minimal 3:1, target sentuh besar, informasi tidak hanya dibedakan melalui warna, dan instruksi penting dilengkapi ikon serta audio.
-- **Performa :** aset gambar (maskot/background) dioptimalkan (PNG transparan/WebP ringan) agar halaman cepat dimuat pada browser Smart TV dengan spesifikasi terbatas.
-- **Ketahanan Koneksi :** game inti di Web Utama dapat tetap responsif terhadap gangguan jaringan singkat setelah aset dimuat, sedangkan kegagalan permintaan data pada Admin ditangani dengan pesan yang jelas dan opsi muat ulang.
-- **Privasi Data Anak :** tidak menyimpan profil pribadi anak di Halaman Admin maupun server; nama yang diinput sebelum bermain bersifat opsional, hanya dipakai selama sesi bermain dan pada leaderboard seru-seruan (tanpa chat teks bebas).
-
-# 10. Integrasi Pihak Ketiga
-
-| **Layanan**                               | **Fungsi**                                                                | **Catatan**                                        |
-| ----------------------------------------- | ------------------------------------------------------------------------- | -------------------------------------------------- |
-| **Layanan Font (Google Fonts / lokal)**   | Menyediakan font ramah anak (Fredoka, Baloo 2, Nunito).                   | Diperlukan di frontend Web Utama dan Landing Page. |
-| **Audio Engine (Web Audio / Howler.js)**  | Memutar musik latar, efek suara, dan panduan suara instruksi.             | _Asumsi teknis_ sesuai perencanaan proyek.         |
-| **Payment Gateway**                       | Memproses pembayaran otomatis pembelian layanan oleh customer.            | **Fase Lanjutan** (belum dipilih vendornya).       |
-| **Layanan Notifikasi (Email / WhatsApp)** | Mengirim konfirmasi pembelian, aktivasi akun, dan pengingat masa layanan. | **Fase Lanjutan**.                                 |
-
-# 11. Fitur Usulan / Fase Lanjutan
-
-- **Halaman Guru (Teacher Portal).** Panel khusus untuk guru guna mengelola sesi/kelas dan memilih materi harian di Smart TV. Fitur monitoring perkembangan per anak belum dirancang saat ini dan baru dipertimbangkan bila dibutuhkan pada fase lanjutan.
-- **Mode Main Bareng (2–4 Pemain).** Fitur permainan multipemain (Co-op bintang tim dan Battle dengan progres lawan terlihat di layar, menggunakan stiker reaksi tanpa chat teks bebas, serta pesan penyemangat bagi yang kalah).
-- **Ruang Orang Tua (Parent Gate).** Halaman read-only yang dilindungi gerbang soal sederhana bagi orang tua untuk melihat durasi bermain dan progres belajar anak.
-- **Sinkronisasi Cloud & Login Customer.** Menghubungkan profil anak dan progres bermain ke akun customer/sekolah di backend sehingga progres tersimpan lintas perangkat.
-- **Pembayaran & Aktivasi Otomatis.** Integrasi payment gateway agar customer yang mendaftar dari Landing Page dapat langsung aktif tanpa verifikasi manual Admin.
-
-# 12. Pertanyaan Terbuka / TBD
-
-- **Nama Produk & Domain Final:** apa nama resmi produk ini beserta alamat domain utama, subdomain game, dan subdomain admin?
-- **Model Bisnis & Harga:** apakah layanan dijual dengan skema langganan bulanan/tahunan per sekolah, per kelas, atau sekali beli (lisensi)?
-- **Mekanisme Login Akun Sekolah:** bagaimana format akses akun sekolah di Web Utama (mis. email + password, atau kode akses sekolah), dan apakah satu akun sekolah bisa dipakai bersamaan di beberapa perangkat (mis. 1 Smart TV + beberapa tablet)?
-- **Cakupan Leaderboard Seru-Seruan:** apakah leaderboard cukup tersimpan lokal per perangkat (`localStorage`), atau nantinya dibagi antar-perangkat dalam satu akun sekolah?
-- **Prioritas Mini-Game v1 per Kategori:** dari daftar contoh aktivitas pada 5 kategori (_Cognitive Development_, _Language & Literacy_, _Numeracy_, _Creativity & Imagination_, dan _Social & Emotional Development_), aktivitas mana saja yang diprioritaskan selesai pada rilis MVP pertama?
-- **Pilihan Backend & Hosting:** stack backend/database apa yang akan dipakai untuk Halaman Admin dan API customer (mis. Laravel, Supabase, Firebase, atau lainnya), serta target hosting-nya?
-- **Batas Usia Sasaran:** apakah fokus konten utama tetap anak TK (4–6 tahun) atau diperluas hingga rentang 4–9 tahun?
-- **Alur Pembelian dari Landing Page:** apakah pendaftaran/pembelian awal cukup diarahkan ke WhatsApp/formulir kontak, atau langsung membuat entri otomatis ke Halaman Admin?
-- **Target Timeline & Kriteria Keberhasilan:** kapan target rilis MVP untuk tiap layer dan metrik keberhasilan apa yang akan dipakai (jumlah sekolah/customer, durasi bermain, dsb.)?
-
-# 13. Glosarium
-
-- **Landing Page (Layer 1) :** halaman web publik di domain utama yang berfungsi menjelaskan produk dan mengarahkan calon pelanggan.
-- **Web Utama Game Interaktif (Layer 2) :** aplikasi web berbasis subdomain terpisah tempat anak memainkan mini-game edukasi.
-- **Halaman Admin (Layer 3) :** panel internal yang digunakan Admin untuk memantau customer/pembeli layanan beserta status layanannya.
-- **Customer :** sekolah, TK, lembaga, atau orang tua yang membeli/menggunakan layanan ini.
-- **MVP (Minimum Viable Product) :** versi rilis awal yang mencakup fitur inti paling penting dari setiap layer sebelum pengembangan lanjutan.
-- **localStorage :** mekanisme penyimpanan lokal pada browser perangkat untuk menyimpan data ringan tanpa server.
-- **TBD (To Be Determined) :** poin yang belum diputuskan dan masih menunggu kesepakatan lebih lanjut.
-- **Gamifikasi :** penerapan elemen permainan seperti bintang, level, stiker, dan piala untuk meningkatkan motivasi belajar anak.
+**Play to Learn** adalah ekosistem aplikasi edukasi interaktif berbasis web **100% berbayar sejak awal** (tanpa tier gratis / free trial pada Fase 1) yang menyasar dua segmen pasar utama: **Sekolah / TK / PAUD** dan **Individu / Keluarga di Rumah**. Arsitekturnya terdiri dari **3 layer utama**:
+1. **Landing Page** *(domain utama)* — memperkenalkan produk, 3 paket layanan, dan mengarahkan calon pembeli untuk **mendaftar akun terlebih dahulu lalu checkout via Xendit**.
+2. **Web Utama Game Interaktif** *(subdomain terpisah)* — hanya dapat diakses oleh akun dengan status langganan **`active`**. Tampilan dan fitur menyesuaikan `plan_type` hasil pembelian (**Individu**, **Sekolah**, atau **Sekolah Pro** di Fase 2).
+3. **Halaman Admin** *(subdomain/path terlindungi)* — memantau data customer (`Sekolah` / `Individu`), paket, transaksi Xendit, status langganan, dan aktivasi manual sebagai jaring pengaman.
 
 ---
 
-_Dokumen ini merupakan draft sementara dan dapat berubah seiring pembahasan lebih lanjut dengan klien._
+# 2. Strategi Rilis 2 Fase & 3 Paket Layanan
+
+Untuk validasi pasar (*tes ombak*) tanpa membuat pengembangan molor, produk dibagi menjadi **2 fase**:
+
+- **Fase 1 (MVP — Rilis Pertama):** Landing Page, Registrasi & Login (`Individu` / `Sekolah`), **Checkout & Webhook Xendit Invoice API**, Web Utama Game Interaktif (**Mode Individu** & **Mode Sekolah**), dan Halaman Admin. Paket 3 tetap ditampilkan pada kartu paket sebagai **“Segera Hadir” / “Daftar Minat via WhatsApp”**.
+- **Fase 2 (Ekspansi):** Mengaktifkan penuh **Paket 3 (`Sekolah Pro + Dashboard Guru`)**, yaitu manajemen daftar murid ringan dan pemantauan hasil belajar per anak.
+
+| Aspek | **Paket 1 — Individu** *(Fase 1)* | **Paket 2 — Sekolah** *(Fase 1)* | **Paket 3 — Sekolah Pro** *(Fase 2)* |
+| --- | --- | --- | --- |
+| **Target Pengguna** | Orang tua / keluarga di rumah | Guru / operator TK / PAUD di kelas | Sekolah / yayasan yang butuh laporan belajar |
+| **Perangkat Utama** | HP, tablet, atau TV rumah | Smart TV & tablet kelas | Smart TV, tablet kelas, & laptop guru |
+| **Batas Perangkat Bersamaan** *(keputusan awal)* | Maks **`2` perangkat** | Maks **`3` perangkat** | Maks **`5` perangkat** |
+| **Identitas Pemain di Game** | **1 nama panggilan anak** *(mis. “Bintang”, tanpa data pribadi sensitif; dapat diubah di Pengaturan)* | **Label sementara** (`Player 1`, `Player 2`, atau nama panggilan cepat; tanpa profil permanen) | **Daftar murid ringan** *(nama panggilan + avatar)* dikelola guru + persetujuan privasi sekolah |
+| **Leaderboard** | **Global Komunitas Individu** *(anonim: nama panggilan/kode lucu + avatar maskot, tanpa email/nama asli)* | **Internal Sekolah** *(hanya skor pemain di akun sekolah itu sendiri)* | **Internal Sekolah / Kelas** + ringkasan progres per murid di Dashboard Guru |
+| **Main Bareng Lokal (1 Layar)** | Opsional ringan (`Main Berdua` bergantian) | **Wajib ada** (`Player 1..N` bergantian di Smart TV) | **Wajib ada** + dapat ditugaskan per kelompok |
+| **Dashboard Guru Monitoring** | Tidak ada | Tidak ada | **Ada (akses 1 pintu via PIN / Mode Guru)** |
+| **Status Pembayaran** | Berbayar via **Xendit** | Berbayar via **Xendit** | Berbayar via **Xendit** *(Segera Hadir di Fase 1)* |
+
+---
+
+# 3. Tujuan & Sasaran (Goals)
+
+- Menyediakan alur pembelian mandiri yang lurus dan jelas: **Buat Akun → Pilih Paket → Bayar (Xendit) → Otomatis Aktif → Main**.
+- Menyediakan media belajar gamifikasi ramah anak yang mencakup **5 domain perkembangan** (*Cognitive*, *Language & Literacy*, *Numeracy*, *Creativity & Imagination*, dan *Social & Emotional*).
+- Membedakan pengalaman **Individu** vs **Sekolah** dari **1 basis kode game** melalui parameter `plan_type` (bukan membangun dua aplikasi terpisah).
+- Menjaga **privasi & keamanan anak**: tanpa iklan, tanpa chat teks bebas, tanpa *Game Over* menakutkan, dan leaderboard global individu bersifat anonim.
+- Memusatkan pemantauan customer, paket, dan transaksi Xendit di **Halaman Admin**.
+
+---
+
+# 4. Pengguna & Peran (Users & Roles)
+
+- **Pengunjung Publik:** membaca informasi produk & 3 paket di Landing Page.
+- **Customer Individu (`account_type = "individual"`):** orang tua/keluarga yang membuat akun, membeli Paket Individu via Xendit, dan mendampingi anak bermain.
+- **Customer Sekolah (`account_type = "school"`):** sekolah/TK/operator yang membuat akun, membeli Paket Sekolah (atau Sekolah Pro di Fase 2) via Xendit.
+- **Anak / Pemain (~4–6 tahun, ekspansi 4–9 tahun):** pengguna akhir mini-game.
+- **Admin (`role = "admin"`):** pengelola sistem yang memantau customer, status langganan, dan transaksi Xendit di Halaman Admin.
+- **Guru *(Fase 2 — Paket 3)*:** mengakses **Dashboard Guru** melalui **PIN / Mode Guru** di dalam akun `school_pro` untuk mengelola daftar murid ringan & memantau hasil belajar.
+
+---
+
+# 5. Ruang Lingkup (Scope)
+
+## 5.1 Termasuk — Fase 1 (MVP)
+
+- **Layer 1 — Landing Page:** informasi produk, manfaat, 5 kategori game, pratinjau perangkat, daftar **3 paket** (`Individu`, `Sekolah`, `Sekolah Pro — Segera Hadir`), FAQ, tombol **`Daftar / Beli Paket`**, **`Masuk`**, dan floating WhatsApp.
+- **Layer 2 — Autentikasi, Pembayaran & Web Game:**
+  - Registrasi akun wajib memilih jenis akun (**`Untuk Keluarga / Rumah`** atau **`Untuk Sekolah / TK`**).
+  - Login 1 form (`email` + `password`) yang otomatis mendeteksi status & `plan_type` akun.
+  - **Lupa Password** (reset via tautan email) & validasi email duplikat.
+  - Halaman **Pilih Paket & Checkout Xendit** (`Invoice API`: QRIS, Virtual Account, E-Wallet).
+  - Halaman **Status Pembayaran** (`pending` dengan tombol **`Cek Status Pembayaran`**, `active / berhasil`, `failed / expired` dengan **`Bayar Ulang`**).
+  - **Pengecekan masa aktif lembut:** dicek saat membuka app / di Beranda (tidak pernah memutus anak di tengah mini-game!). Jika habis → layar ramah **Masa Aktif Berakhir**.
+  - **Web Game:** Splash (`Memuat Aset`), Gagal Memuat (`Coba Lagi`), Beranda (**Mode Individu** / **Mode Sekolah**), Daftar Permainan (5 domain), Peta Pilih Level (gaya Duolingo), Mini-Game (5 contoh kategori + Benar, Belum Tepat, Jeda), Hasil Permainan (skor, 1–3 bintang, pintasan hadiah baru), Leaderboard (**Global Anonim Individu** vs **Internal Sekolah**), Koleksi Stiker, Rak Piala, Pengaturan (suara latar/efek, info paket & perangkat, ganti/upgrade paket, logout), dan Mini Player Audio.
+- **Layer 3 — Halaman Admin:** Login Admin, Dashboard ringkasan (`Total Customer`, `Aktif`, `Menunggu Pembayaran / Aktivasi`, `Berakhir`), **filter jenis akun (`Semua` / `Sekolah` / `Individu`)**, daftar & detail customer, **riwayat transaksi Xendit**, dan **tombol aktivasi manual** (jaring pengaman bila webhook terkendala).
+
+## 5.2 Ditunda ke Fase 2 / Di Luar MVP
+
+- **Dashboard Guru & daftar murid permanen ringan** (`Paket 3 — Sekolah Pro`).
+- **Multiplayer online real-time** antar-perangkat berbeda *(MVP hanya menyediakan main bergantian lokal di 1 layar)*.
+- **Integrasi auto-debit / perpanjangan otomatis berulang** *(MVP menggunakan pembayaran invoice per periode)*.
+- **Aplikasi native Android/iOS** *(MVP berbasis web browser)*.
+- **Chat teks bebas / fitur sosial terbuka antaranak.**
+
+---
+
+# 6. Keputusan Aturan Produk (Menghindari Kontradiksi)
+
+1. **100% Berbayar Sejak Awal:** Tidak ada tombol *"Main Gratis"* pada Landing Page. CTA utama adalah **`Daftar & Pilih Paket`** dan **`Masuk`**.
+2. **Satu Pintu Login, Beda Mode:** Tidak perlu memisahkan URL login Sekolah vs Individu; backend mengembalikan `account_type`, `plan_code`, dan `subscription.status`.
+3. **Batas Data Anak Sesuai Paket:**
+   - **Individu (`Fase 1`):** tidak mengumpulkan data pribadi anak; cukup 1 nama panggilan opsional + avatar maskot (aman untuk leaderboard global anonim).
+   - **Sekolah (`Fase 1`):** tanpa profil permanen (`Player 1/2` sementara).
+   - **Sekolah Pro (`Fase 2`):** daftar murid ringan *(nama panggilan + avatar)* dikelola guru + wajib centang persetujuan privasi/izin orang tua saat aktivasi kelas.
+4. **Upgrade & Perpanjangan Awal:** Akun `individual` maupun `school` dapat memperpanjang atau upgrade dari **`Pengaturan → Paket Saya`**. Jika upgrade `individual` → `school`, user wajib mengisi `institution_name` saat checkout (disimpan di `payments.metadata` dan baru diterapkan ke `users` setelah **`PAID`**). Jika perpanjangan dilakukan saat paket masih aktif, **sisa hari ditumpuk** (`ends_at = current_ends_at + duration_days`) dan status **`subscriptions` tetap `active`** selama invoice baru masih `pending` *(tidak mengunci user yang masih punya masa aktif)*.
+5. **Batas Perangkat (`device_sessions`):** Menghitung hanya sesi aktif (`revoked_at IS NULL AND expires_at > NOW()`): `Individu: 2`, `Sekolah: 3`, `Sekolah Pro: 5`. Sesi idle > `30 hari` otomatis kedaluwarsa, dan saat kuota penuh user dapat memilih **“Keluar dari perangkat lama”** (mengisi `revoked_at`).
+6. **Jaring Pengaman Xendit:** Backend wajib mengirim `external_id` unik, mengambil **`amount_idr` langsung dari tabel `plans`** (anti-tamper), dan mengembalikan **`invoice_url` yang sama** jika masih ada invoice `pending` yang belum expired (anti-invoice ganda). Layar `pending` wajib punya **`Cek Status Pembayaran`**, dan Admin punya **`Aktifkan Manual`**.
+7. **Sumber Kebenaran Data (DB + Cache Lokal):** Seluruh progres (`game_progress`), hadiah (`reward_item`), dan leaderboard (`leaderboard_entry`) disimpan di **database backend** agar sinkron antar-perangkat (dan wajib agar Leaderboard Global Individu berfungsi). **`localStorage`** hanya digunakan sebagai *cache offline sementara*.
+8. **Navigasi Web Game Ramping:** Dari **`Beranda`** klik salah satu dari 5 kategori **langsung menuju `Daftar Permainan`** *(switcher 5 kategori tersedia langsung di dalam layar agar tidak perlu melewati 2 layar kategori ganda)*.
+
+---
+
+# 7. Kebutuhan Fungsional (Functional Requirements)
+
+## 7.1 Pengunjung — Landing Page (Layer 1)
+
+| ID | Kebutuhan Fungsional | Prioritas |
+| --- | --- | --- |
+| **LND-1** | Menampilkan penjelasan produk, manfaat, 5 kategori perkembangan, dan cara kerja (4 langkah: Daftar → Pilih Paket → Bayar → Main). | **Wajib** |
+| **LND-2** | Menampilkan perbandingan **3 paket** (`Individu`, `Sekolah`, `Sekolah Pro — Segera Hadir`) beserta perbedaan utamanya. | **Wajib** |
+| **LND-3** | Menyediakan CTA **`Daftar / Beli Paket`**, **`Masuk`**, dan tombol floating **WhatsApp**. | **Wajib** |
+| **LND-4** | Responsif pada desktop (`1440px`), tablet (`1024px`), dan mobile (`390px`). | **Penting** |
+| **LND-5** | Menampilkan FAQ terkait pembayaran Xendit, jenis akun, batas perangkat, dan keamanan anak. | **Penting** |
+
+## 7.2 Akun, Pembayaran Xendit & Akses (Layer 2)
+
+| ID | Kebutuhan Fungsional | Prioritas |
+| --- | --- | --- |
+| **ACC-1** | Pengguna wajib memilih jenis akun saat mendaftar: **`Untuk Keluarga / Rumah` (`individual`)** atau **`Untuk Sekolah / TK` (`school`)**, lalu mengisi field sesuai pilihan (validasi email duplikat). | **Wajib** |
+| **ACC-2** | Login 1 form (`email` + `password`) mendeteksi `subscription.status` + `pending_payment`: `active` → Splash/Beranda *(tetap bisa main walau ada invoice perpanjangan `pending`)*; `inactive`/`expired` + ada `pending_payment` → Status Pending; `inactive` → Pilih Paket; `expired` → Masa Aktif Berakhir. | **Wajib** |
+| **ACC-3** | Tersedia alur **`Lupa Password`** via email reset agar pelanggan berbayar tidak terkunci. | **Wajib** |
+| **PAY-1** | Pengguna dapat memilih paket sesuai jenis akun (atau upgrade) lalu diarahkan ke **Xendit Invoice Checkout** (`QRIS / VA / E-Wallet`). | **Wajib** |
+| **PAY-2** | Backend memverifikasi **Webhook Xendit (`PAID`)** secara aman (validasi callback token) untuk mengubah status langganan menjadi `active` dan mencatat `starts_at`/`ends_at`. | **Wajib** |
+| **PAY-3** | Layar **`pending`** menyediakan tombol **`Cek Status Pembayaran`**; layar **`failed/expired`** menyediakan tombol **`Bayar Ulang`**. | **Wajib** |
+| **ACC-4** | Sistem membatasi jumlah sesi perangkat aktif sesuai paket (`2` / `3` / `5`) dan memberi opsi keluar dari perangkat lama. | **Penting** |
+
+## 7.3 Web Utama Game Interaktif (Layer 2)
+
+| ID | Kebutuhan Fungsional | Prioritas |
+| --- | --- | --- |
+| **GAM-1** | Splash dengan maskot, wordmark, loading bar (`Memuat Aset`), dan state **Gagal Memuat** (`Coba Lagi`, tanpa istilah teknis). | **Wajib** |
+| **GAM-2** | **Beranda menyesuaikan paket:** Mode Sekolah menampilkan akses cepat **`Siapa yang bermain?` (`Player 1/2/nama sementara`)**; Mode Individu menampilkan **nama panggilan akun anak**. | **Wajib** |
+| **GAM-3** | Klik kategori dari Beranda langsung membuka **Daftar Permainan** kategori tersebut (dilengkapi tab switcher ke 4 kategori lain). | **Wajib** |
+| **GAM-4** | **Peta Pilih Level** gaya Duolingo: selesai (warna hijau + 1–3 bintang aset DS), terbuka (kuning + `MAIN DI SINI!`), terkunci (ikon gembok coklat). | **Wajib** |
+| **GAM-5** | Setiap instruksi penting dan umpan balik memiliki tombol/ikon **Suara (`Bacakan`)**. | **Wajib** |
+| **PLY-1** | Mini-game 5 kategori dengan kerangka konsisten: Jeda, progres soal, maskot pendamping di kiri (layer atas + Speech Bubble berborder `#4A2B04`), area main besar. | **Wajib** |
+| **PLY-2** | Umpan balik positif (perayaan bintang) untuk benar, dan dorongan lembut (**`Yuk Coba Lagi!`**) tanpa *Game Over* atau silang merah menakutkan. | **Wajib** |
+| **PLY-3** | Overlay Jeda: `Lanjut`, `Ulangi`, `Kembali ke Beranda`. | **Wajib** |
+| **PLY-4** | Layar **Hasil Permainan**: skor, 1–3 bintang, pintasan hadiah baru (stiker/piala terbuka), tombol **`Main Lagi`**, **`Level Berikutnya`**, dan **`Kembali ke Level`**. | **Wajib** |
+| **PLY-5** | **Leaderboard sesuai paket:** `Sekolah` menampilkan skor internal akun sekolah; `Individu` menampilkan leaderboard global anonim antar-akun individu (+ state kosong). | **Wajib** |
+| **PLY-6** | Koleksi Stiker, Rak Piala, Pengaturan (suara latar, efek suara, info paket/perangkat, upgrade, logout + konfirmasi), dan Mini Player Audio. | **Penting** |
+| **PLY-7** | Pengecekan masa aktif dilakukan **saat membuka game / di Beranda** (tidak memutus anak di tengah mini-game). | **Wajib** |
+
+## 7.4 Admin Panel (Layer 3)
+
+| ID | Kebutuhan Fungsional | Prioritas |
+| --- | --- | --- |
+| **ADM-1** | Login/Logout Admin terlindungi; akses ditolak untuk role non-Admin; koneksi gagal menampilkan tombol **`Coba Lagi`**. | **Wajib** |
+| **ADM-2** | Dashboard KPI: `Total Customer`, `Aktif`, `Menunggu Pembayaran / Aktivasi`, `Berakhir`, plus daftar tindak lanjut. | **Wajib** |
+| **ADM-3** | Halaman **`Customer`**: tabel lengkap dengan **filter `Semua` / `Sekolah` / `Individu`** dan status langganan, pencarian, detail, **riwayat transaksi Xendit**, serta **`Aktifkan Manual`**. | **Wajib** |
+| **ADM-4** | Modal **`Konfirmasi Hapus`** sebelum menghapus data customer/akun. | **Wajib** |
+
+## 7.5 Dashboard Guru — Fase 2 (`Paket 3: Sekolah Pro`)
+
+| ID | Kebutuhan Fungsional | Prioritas |
+| --- | --- | --- |
+| **TCH-1** | Akses terlindungi via **PIN / Mode Guru** di dalam akun `school_pro`. | **Fase 2** |
+| **TCH-2** | Kelola **daftar murid ringan** *(nama panggilan + avatar, tanpa data pribadi sensitif)* yang dapat dipilih anak saat bermain. | **Fase 2** |
+| **TCH-3** | Ringkasan hasil belajar per murid & per 5 domain perkembangan (jumlah bintang, level terakhir, aktivitas bermain). | **Fase 2** |
+
+---
+
+# 8. Alur Pengguna Utama (Key User Flows)
+
+```text
+Landing Page
+  ├── [Beli / Daftar] → Pilih Jenis Akun (Sekolah / Individu) → Form Daftar
+  │                        → Halaman Pilih Paket & Checkout → Xendit Invoice
+  │                        → [Webhook PAID / Cek Status] → Aktif → Splash → Beranda
+  └── [Masuk] → Login (Email & Password)
+                   ├── active   → Splash → Beranda (Mode ikut plan_type; tetap jalan walau ada invoice perpanjangan)
+                   ├── inactive/expired + pending_payment → Status Pending (Cek Status / Lanjutkan Bayar)
+                   ├── inactive → Pilih Paket & Checkout
+                   └── expired  → Masa Aktif Habis (Perpanjang via Xendit)
+
+Web Game (active)
+  Beranda → Daftar Permainan (5 Kategori) → Peta Pilih Level
+          → Mini-Game (5 Soal) → Hasil Permainan (1–3 Bintang + Notif Hadiah Baru)
+          → Level Berikutnya / Main Lagi / Kembali ke Level
+```
+
+---
+
+# 9. Model Data, ERD & Alur Transaksi (High-Level)
+
+## 9.1 Diagram Relasi Data (ERD)
+
+```mermaid
+erDiagram
+    users ||--o| subscriptions : "1 status aktif"
+    plans ||--o{ subscriptions : "acuan paket"
+    users ||--o{ payments : "riwayat invoice"
+    plans ||--o{ payments : "harga server"
+    users ||--o{ device_sessions : "batas 2/3/5"
+    users ||--o{ password_resets : "reset password"
+    users ||--o{ leaderboard_entry : "skor"
+    users ||--o{ game_progress : "progres bintang"
+    users ||--o{ reward_item : "stiker & piala"
+    users ||--o{ students : "Fase 2: murid"
+
+    users {
+        uuid id PK
+        string email UK
+        string password_hash
+        string role "customer | admin"
+        string account_type "individual | school"
+        string name
+        string institution_name "nullable"
+        string phone
+        string nickname "safe display"
+        string avatar_key
+        bool is_active
+        string teacher_pin_hash "nullable, Fase 2"
+        timestamp created_at
+    }
+    plans {
+        string code PK "individual | school | school_pro"
+        string name
+        int price_idr
+        int duration_days
+        int max_devices
+        bool is_available
+    }
+    subscriptions {
+        uuid user_id PK,FK
+        string plan_code FK
+        string status "inactive | active | expired"
+        timestamp starts_at
+        timestamp ends_at
+        string verified_by "xendit | manual_admin"
+        timestamp updated_at
+    }
+    payments {
+        uuid id PK
+        uuid user_id FK
+        string plan_code FK
+        string external_id UK
+        string xendit_invoice_id UK
+        string invoice_url
+        int amount_idr
+        string payment_method "QRIS | VA | EWALLET"
+        string status "pending | paid | expired | failed"
+        json metadata "nullable: target_account_type, institution_name"
+        timestamp expires_at
+        timestamp paid_at
+        json raw_webhook
+        timestamp created_at
+    }
+    device_sessions {
+        uuid id PK
+        uuid user_id FK
+        string session_token_hash UK
+        string device_label
+        timestamp last_active_at
+        timestamp expires_at
+        timestamp revoked_at
+        timestamp created_at
+    }
+    password_resets {
+        uuid id PK
+        uuid user_id FK
+        string token_hash UK
+        timestamp expires_at
+        timestamp used_at
+        timestamp created_at
+    }
+    leaderboard_entry {
+        uuid id PK
+        uuid user_id FK
+        string scope "global_individual | school_internal"
+        string period_key "mis. 2027-W01"
+        string display_name
+        string avatar_key
+        int best_score
+        int total_stars
+        timestamp updated_at
+    }
+    game_progress {
+        uuid id PK
+        uuid user_id FK
+        string student_key "default 'account' | student_id Fase 2"
+        string game_key
+        int level
+        int best_stars
+        timestamp completed_at
+    }
+    reward_item {
+        uuid id PK
+        uuid user_id FK
+        string student_key "default 'account' | student_id Fase 2"
+        string type "sticker | trophy"
+        string item_key
+        timestamp unlocked_at
+    }
+    students {
+        uuid id PK
+        uuid school_user_id FK
+        string nickname
+        string avatar_key
+        timestamp consent_checked_at
+    }
+```
+
+## 9.2 Aturan Constraint & Kunci Integritas Data
+
+| Tabel | Aturan / Constraint Wajib | Tujuan |
+| --- | --- | --- |
+| **`subscriptions`** | `PRIMARY KEY (user_id)` *(1 baris per akun)*; status hanya `inactive \| active \| expired`. Status `pending` **tidak** menimpa `active` — dicek dari tabel `payments`! | Mencegah perpanjangan awal mengunci user yang masih punya masa aktif. |
+| **`payments`** | `UNIQUE (external_id)` & `UNIQUE (xendit_invoice_id)`. Saat checkout, cek dulu apakah ada baris `pending` yang belum expired; jika ada, kembalikan `invoice_url` yang sama. | Anti-invoice ganda & aman dari klik Bayar berulang. |
+| **`payments` → `subscriptions`** | Aktivasi saat Webhook `PAID` atau `Cek Status` wajib di dalam **DB transaction + row lock (`FOR UPDATE`)**, hanya jika `payments.status == 'pending'`. | *Idempotent* — webhook terkirim ulang atau klik `Cek Status` bersamaan **tidak** menambah masa aktif dua kali. |
+| **`device_sessions`** | Sesi aktif = `revoked_at IS NULL AND expires_at > NOW()`. Idle > 30 hari otomatis kedaluwarsa. | Mencegah user terkunci saat HP lama hilang / ganti browser. |
+| **`leaderboard_entry`** | Partial unique index: `global_individual` → **`UNIQUE(user_id, period_key)`**; `school_internal` → **`UNIQUE(user_id, period_key, display_name)`**. | Anti-spam 1 akun mendominasi leaderboard global, namun `Player 1`, `Player 2`, dst. di 1 sekolah tetap tercatat terpisah. |
+| **`game_progress`** | **`UNIQUE(user_id, student_key, game_key, level)`** *(pakai `'account'` untuk Fase 1, bukan `NULL`)*. | Mencegah duplikasi baris progres bintang & siap dipakai Fase 2. |
+| **`reward_item`** | **`UNIQUE(user_id, student_key, type, item_key)`**. | Membuka stiker/piala bersifat *idempotent*. |
+
+## 9.3 Ringkasan Alur API Inti (Fase 1)
+
+| Endpoint | Fungsi |
+| --- | --- |
+| `POST /auth/register` | Buat akun (`individual`/`school`), cek email duplikat, buat baris `subscriptions (status='inactive')`. |
+| `POST /auth/login` | Validasi kredensial & batas `device_sessions`, kembalikan `account_type`, `subscription`, & `pending_payment` (jika ada). |
+| `POST /auth/forgot-password` & `POST /auth/reset-password` | Buat & verifikasi token `password_resets` (`token_hash`, kedaluwarsa 1 jam). |
+| `POST /devices/:id/revoke` | Keluarkan perangkat lama saat batas kuota perangkat penuh. |
+| `POST /payments/checkout` | Ambil harga dari `plans` (server-side), reuse invoice `pending` bila masih berlaku, atau panggil **Xendit Invoice API**. |
+| `POST /payments/webhook/xendit` | Verifikasi `x-callback-token`, cek `paid_amount >= amount_idr`, transaksi *idempotent* `pending → paid`, apply `metadata` (jika upgrade `school`), *stack* `ends_at`. |
+| `POST /payments/:id/refresh` | Fallback tombol **`Cek Status Pembayaran`** (poll status invoice langsung ke Xendit dengan logika transaksi yang sama). |
+| `GET /game/state` · `POST /game/progress` | Sinkronisasi bintang, level, stiker/piala, dan `leaderboard_entry` ke database (cache di `localStorage`). |
+| `GET /admin/customers` · `GET /admin/payments` · `POST /admin/subscriptions/:userId/activate` | Filter `Semua/Sekolah/Individu`, audit invoice Xendit, & jaring pengaman aktivasi manual Admin. |
+
+*(Field `teacher_pin_hash` & tabel `students` baru diaktifkan pada Fase 2.)*
+
+---
+
+# 10. Kebutuhan Non-Fungsional & Keamanan
+
+- **Keamanan Xendit:** Webhook Xendit wajib memverifikasi `x-callback-token`, bersifat *idempotent* (tidak mengaktifkan ganda jika webhook terkirim ulang), dan kunci API rahasia **hanya berada di backend** (tidak pernah di frontend).
+- **Otorisasi Role & Isolasi Data:** Leaderboard sekolah hanya mengembalikan data milik `user_id` sekolah itu sendiri; data Admin hanya dapat diakses `role = "admin"`.
+- **Responsivitas & Ramah Anak:** Sesuai [`DESIGN.md`](./DESIGN.md) (`Fredoka Bold` + `Nunito`, border seragam `2 px`, target sentuh `≥ 64 px` TV/tablet & `≥ 48 px` mobile, tanpa `:hover`, tanpa *Game Over*).
+- **Performa:** Aset WebP terkompresi dari `design/assets-web/` (`248` aset sudah lengkap).
+- **Privasi Data Anak:** Tidak ada chat teks bebas, tidak ada email/nama asli di leaderboard global, dan wajib persetujuan privasi sekolah pada Fase 2 (`students`).
+
+---
+
+# 11. Integrasi Pihak Ketiga
+
+| Layanan | Fungsi | Fase |
+| --- | --- | --- |
+| **Xendit (Invoice API + Webhook)** | Pembayaran otomatis (QRIS, Virtual Account, E-Wallet) untuk ketiga paket. | **Fase 1** |
+| **Google Fonts (`Fredoka`, `Nunito`)** | Tipografi seragam seluruh 3 layer (termasuk Admin). | **Fase 1** |
+| **Audio Engine (Web Audio / Howler.js)** | Musik latar, efek suara, nada xylophone, & panduan instruksi suara. | **Fase 1** |
+| **Email Service (SMTP / Resend)** | Reset password, konfirmasi akun, dan kwitansi pembayaran. | **Fase 1** |
+| **WhatsApp Business / Link** | Bantuan pembelian, minat Paket 3, dan dukungan aktivasi. | **Fase 1** |
+
+---
+
+# 12. Pertanyaan Terbuka / TBD (Sisa Kecil Sebelum Coding)
+
+- **Nama Merek & Domain Final:** nama resmi produk, domain utama, subdomain game, dan subdomain admin.
+- **Nominal Harga & Durasi 3 Paket:** harga final & pilihan periode (bulanan / semesteran / tahunan) untuk `Individu`, `Sekolah`, dan estimasi `Sekolah Pro`.
+- **Stack Backend & Database:** pilihan teknologi untuk auth, REST API, penyimpanan data, dan webhook Xendit (mis. Laravel, Node/Express, Supabase, dll.) + hosting.
+- **Prioritas Urutan Mini-Game Fase 1:** daftar mana dari **75 mini-game MVP** di [`docs/game-catalog.md`](./docs/game-catalog.md) yang dirilis pada gelombang pertama.
+- **Timeline Peluncuran Fase 1** & **metrik sukses *tes ombak*** (mis. target jumlah pendaftar & konversi bayar `Individu` vs `Sekolah`).
+
+---
+
+# 13. Glosarium
+
+- **`account_type`:** jenis akun customer saat daftar (`individual` / `school`).
+- **`plan_code`:** paket yang dibeli (`individual`, `school`, `school_pro`).
+- **Xendit Invoice API:** layanan link pembayaran terkelola dari Xendit (QRIS, VA, E-Wallet) dengan notifikasi status otomatis via webhook.
+- **Webhook Idempotent:** endpoint backend yang aman menerima notifikasi ulang tanpa menggandakan aktivasi/saldo.
+- **Main Bareng Lokal:** bermain bergantian 2+ pemain pada 1 perangkat yang sama (bukan multiplayer daring real-time).
+
+---
+
+_Dokumen `v0.2` ini menyatukan seluruh keputusan produk terbaru agar selaras antara bisnis, desain FigCraft, dan pengembangan teknis._
