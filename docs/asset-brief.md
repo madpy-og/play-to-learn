@@ -6,7 +6,7 @@
 
 | Metadata | Keterangan |
 | --- | --- |
-| **Versi Dokumen** | `v1.1` *(Update Gelombang 3 — Lembar 1–11 Selesai)* |
+| **Versi Dokumen** | `v1.2` *(Update Gelombang 3 Selesai — Lembar 1–15 + 5 Latar Adegan)* |
 | **Tanggal** | 2 Januari 2027 |
 | **Target Pemakai** | Pemilik proyek, ilustrator / desainer grafis, atau alur *AI image generation* (tanpa teks) |
 | **Aturan Emas** | Tidak ada teks di dalam gambar · Tidak pakai putih murni `#FFFFFF` (selalu Krem `#FFFBE6`) · Wajib kanvas persegi bersafe-zone tetap |
@@ -93,11 +93,11 @@ Contoh: `obj-buah-apel.svg`, `sticker-sapa-ceria.png`, `trophy-langkah-pertama.p
 - [x] Normalisasi **54 PNG** di `design/assets/mascot/` (6 pose root + 48 pose dalam `01-sapaan` s.d. `08-sistem`) ke `design/assets/mascot-normalized/` (`512×512` PNG RGBA, *safe zone* 80%, baseline kaki tetap `y = 450 px`, `#FFFFFF → #FFFBE6`) + mirror WebP. *(File asli di `mascot/` tidak diubah.)*
 - [ ] *(Opsional Fase Berikutnya)* **Karakter Teman — Pensil Biru** (4 pose dari `input_file_28.png`: senyum, sedih, melambai, high-five) — belum dinormalisasi karena mengikuti aturan maskot tidak disentuh.
 
-> **Status FigCraft:** `Page 1` (library maskot terpisah) dan board pecahan lama sudah dihapus; seluruh **213 aset** (54 maskot normalisasi, 139 objek, 8 stiker, 6 piala, 3 reward, 3 lembar mewarnai) kini disatukan rapi dalam satu board **`DS / 09 - Global Asset Library`** di `01 - Design System` dengan kartu seragam `175×158 px` (`108×108 px` area gambar) yang dikelompokkan berdasarkan fungsi & jenis.
+> **Status FigCraft:** Seluruh **248 aset normalisasi** (54 maskot, 160 objek, 14 stiker, 9 piala, 3 reward, 3 lembar mewarnai, 5 latar adegan 16:9 & meadow) kini tersusun rapi di **`DS / 09 - Global Asset Library`** pada `01 - Design System` (tersimpan di `design/play-to-learn.figcraft`).
 
 ---
 
-### B. Objek Mini-Game — **Total `139 PNG` Selesai (`43` Awal + `96` Gelombang 3)**
+### B. Objek Mini-Game — **Total `160 PNG` Selesai (`43` Awal + `117` Gelombang 3 Lembar 1–14)**
 
 Semua di kanvas **`512 × 512 px` PNG RGBA** (+ mirror WebP di `design/assets-web/objects/`), safe zone 80%, outline **`#4A2B04`**, `#FFFFFF → #FFFBE6`.
 
@@ -119,41 +119,44 @@ Semua di kanvas **`512 × 512 px` PNG RGBA** (+ mirror WebP di `design/assets-we
 - [x] **Lembar 3 (Hewan Ekstra, 9):** `obj-hewan-anjing`, `obj-hewan-sapi`, `obj-hewan-ayam`, `obj-hewan-kambing`, `obj-hewan-katak`, `obj-hewan-burung`, `obj-hewan-kupu-kupu`, `obj-hewan-lebah`, `obj-hewan-gajah`
 - [x] **Lembar 4 (Benda Sekolah & Rumah, 9):** `obj-benda-gelas`, `obj-benda-sendok`, `obj-benda-piring`, `obj-benda-lampu`, `obj-benda-jam`, `obj-benda-sepatu`, `obj-benda-baju`, `obj-benda-kursi`, `obj-benda-gunting`
 
-#### B.3 Numeracy *(14 PNG)* — **Selesai (Awal + Lembar 5)**
+#### B.3 Numeracy *(23 PNG)* — **Selesai (Awal + Lembar 5 & 12)**
 - [x] *(Pakai ulang)* `obj-buah-apel`, `obj-buah-jeruk`, `obj-shape-bintang-kuning`, `obj-benda-bola`, & variasi Lembar 9–11
 - [x] **Awal (5):** `obj-hitung-balon`, `obj-hitung-bintang`, `obj-hitung-kue`, `obj-hitung-daun`, `obj-hitung-dadu`
 - [x] **Lembar 5 (Dadu 1–6 Lengkap & Koin, 9):** `obj-dadu-1`, `obj-dadu-2`, `obj-dadu-3`, `obj-dadu-4`, `obj-dadu-5`, `obj-dadu-6`, `obj-koin-satuan`, `obj-koin-tumpuk`, `obj-koin-kantong`
+- [x] **Lembar 12 (Variasi Benda Hitung, 9):** `obj-hitung-kelereng-biru`, `obj-hitung-kancing-oranye`, `obj-hitung-kerang`, `obj-hitung-jamur-merah`, `obj-hitung-kepik`, `obj-hitung-telur-warna`, `obj-hitung-kacang`, `obj-hitung-bintang-laut`, `obj-hitung-pesawat-kertas`
 
-#### B.4 Creativity & Imagination *(21 PNG + 3 PNG Mewarnai)* — **Lembar 6–7 Selesai, SVG Berlapis Pending**
+#### B.4 Creativity & Imagination *(27 PNG + 3 PNG Mewarnai)* — **Lembar 6, 7 & 13 Selesai, SVG Berlapis Pending**
 - [x] **Awal (6):** `obj-kreasi-kuas`, `obj-kreasi-palet`, `obj-kreasi-krayon-hijau`, `obj-kreasi-krayon-koral`, `obj-kreasi-krayon-oranye`, `obj-kreasi-krayon-ungu`
 - [x] **Lembar 6 (Hias Kue & Wajah Lucu, 9):** `obj-kue-polos`, `obj-kue-ceri`, `obj-kue-taburan`, `obj-kue-lilin`, `obj-kue-pita`, `obj-wajah-mata-ceria`, `obj-wajah-mata-kedip`, `obj-wajah-mulut-senyum`, `obj-wajah-topi-pesta`
 - [x] **Lembar 7 (Furnitur Kamar Impian, 6):** `obj-kamar-tidur`, `obj-kamar-meja`, `obj-kamar-kursi`, `obj-kamar-rak-buku`, `obj-kamar-bantal-bintang`, `obj-kamar-karpet`
+- [x] **Lembar 13 (Alat Seni & Krayon Tambahan, 6):** `obj-kreasi-krayon-biru`, `obj-kreasi-krayon-kuning`, `obj-kreasi-krayon-coklat`, `obj-kreasi-cat-air`, `obj-kreasi-stempel-bintang`, `obj-kreasi-lem-kertas`
 - [ ] `color-rumah-impian.svg` — *(PNG `1200×900` sudah ada di `coloring/`; masih perlu trace SVG berlapis per `id`)*
 - [ ] `color-bunga-taman.svg` — *(PNG `1200×900` sudah ada di `coloring/`; masih perlu trace SVG berlapis per `id`)*
 - [ ] `color-kendaraan-mobil.svg` — *(PNG `1200×900` sudah ada di `coloring/`; masih perlu trace SVG berlapis per `id`)*
 - [ ] *(Variasi mewarnai tambahan)* `color-ikan-laut.svg`, `color-kupu-kupu.svg`, `color-roket-angkasa.svg`, `color-buah-keranjang.svg`, `color-kue-ultah.svg`
 
-#### B.5 Social & Emotional Development *(17 PNG)* — **Selesai (Awal + Lembar 8)**
+#### B.5 Social & Emotional Development *(23 PNG)* — **Selesai (Awal + Lembar 8 & 14)**
 - [x] **Emosi Awal (5):** `obj-emo-senang`, `obj-emo-sedih`, `obj-emo-terkejut`, `obj-emo-marah-tenang`, `obj-emo-takut-malu`
 - [x] **Aksi Awal (3):** `obj-aksi-berbagi`, `obj-aksi-menemani`, `obj-aksi-sendiri`
 - [x] **Lembar 8 (Perilaku Baik, Sopan & Kebersihan, 9):** `obj-perilaku-salaman`, `obj-perilaku-antre`, `obj-perilaku-buang-sampah`, `obj-perilaku-terima-kasih`, `obj-perilaku-rapikan`, `obj-perilaku-cuci-tangan`, `obj-perilaku-siram-tanaman`, `obj-perilaku-kerja-sama`, `obj-perilaku-minta-maaf`
+- [x] **Lembar 14 (Ekspresi & Situasi Keluarga, 6):** `obj-emo-bangga`, `obj-emo-mengantuk`, `obj-emo-penasaran`, `obj-keluarga-peluk-bantu`, `obj-perilaku-tepuk-tangan`, `obj-perilaku-jempol`
 
 #### B.6 Variasi Lintas Kategori — **Lembar 9–11 Selesai (`27 PNG`)**
 - [x] **Lembar 9 — Buah & Sayur (`objects/produce/`, 9):** `obj-buah-anggur`, `obj-buah-mangga`, `obj-buah-alpukat`, `obj-buah-nanas`, `obj-buah-pir`, `obj-sayur-wortel`, `obj-sayur-brokoli`, `obj-sayur-tomat`, `obj-sayur-jagung`
 - [x] **Lembar 10 — Makanan & Camilan (`objects/food/`, 9):** `obj-makan-donat`, `obj-makan-biskuit`, `obj-makan-roti`, `obj-makan-keju`, `obj-makan-es-krim`, `obj-makan-susu`, `obj-makan-permen`, `obj-makan-pizza`, `obj-makan-pancake`
 - [x] **Lembar 11 — Kendaraan & Alam (`objects/world/`, 9):** `obj-kendaraan-mobil`, `obj-kendaraan-bus`, `obj-kendaraan-sepeda`, `obj-kendaraan-pesawat`, `obj-kendaraan-perahu`, `obj-alam-matahari`, `obj-alam-awan`, `obj-alam-pelangi`, `obj-alam-pohon`
 
-#### B.7 Antrean Belum Dibuat — **Gelombang Berikutnya (Lembar 12–15 & Non-Sheet)**
-- [ ] **Lembar 12 — Variasi Benda Hitung (3×3):** kelereng biru, kancing oranye, cangkang kerang, jamur merah lucu, kepik, telur warna-warni, kacang/biji, bintang laut, pesawat kertas
-- [ ] **Lembar 13 — Alat Seni & Krayon Tambahan (3×2):** krayon biru, krayon kuning, krayon coklat, cat air botol, stempel bintang kayu, lem kertas
-- [ ] **Lembar 14 — Social & Emotional: Ekspresi & Keluarga (3×2):** wajah bangga, wajah mengantuk/lelah lembut, wajah penasaran, peluk/bantu orang tua, tepuk tangan sportif, acungkan jempol
-- [ ] **Lembar 15 — Stiker & Piala Ekstra (3×3):** 6 stiker ekstra (`pelangi-ceria`, `roket-juara`, `kupu-kupu`, `kelinci-rajin`, `apel-pintar`, `balon-pesta`) + 3 medali/piala ekstra (`medali-perunggu`, `piala-bintang-ganda`, `plakat-kategori-lengkap`)
-- [ ] **Non-Sheet — Latar Adegan 16:9 (`1920×1080`):** Taman Bermain, Kamar Tidur/Ruang Kelas, Bawah Laut/Pantai, Langit & Awan, Hutan/Padang Rumput
+#### B.7 Latar Adegan 16:9 (`backgrounds/`) & Sisa Non-Sheet
+- [x] **Lembar 12 — Variasi Benda Hitung (3×3):** selesai di `objects/numeracy/`
+- [x] **Lembar 13 — Alat Seni & Krayon Tambahan (3×2):** selesai di `objects/creativity/`
+- [x] **Lembar 14 — Social & Emotional: Ekspresi & Keluarga (3×2):** selesai di `objects/social/`
+- [x] **Lembar 15 — Stiker & Piala Ekstra (3×3):** selesai di `stickers/` (`6`) & `trophies/` (`3`)
+- [x] **Non-Sheet — Latar Adegan 16:9 & Padang Rumput (`5 PNG + WebP`):** `bg-scene-taman-bermain`, `bg-scene-ruang-kelas`, `bg-scene-bawah-laut`, `bg-scene-langit-awan` (`1920×1080`), dan `bg-meadow-bottom` (transparan `2000×2000`)
 - [ ] **Non-Sheet — Audio Ringan:** suara hewan, 7 nada Xylophone (`Do–Si`), dan panduan suara instruksi pendek Bahasa Indonesia
 
 ---
 
-### C. Aset Hadiah: 8 Stiker, 6 Piala & 3 Reward — **Sudah Selesai & Dinormalisasi!**
+### C. Aset Hadiah: 14 Stiker, 9 Piala & 3 Reward — **Sudah Selesai & Dinormalisasi!**
 
 Seluruhnya **`512 × 512 px`** PNG RGBA (+ mirror WebP di `design/assets-web/`). Stiker sudah punya **die-cut border `#FFFBE6`**.
 
@@ -166,14 +169,16 @@ Seluruhnya **`512 × 512 px`** PNG RGBA (+ mirror WebP di `design/assets-web/`).
 - [x] `sticker-pemain-musik.png` — Not musik & headphone ceria (Biru)
 - [x] `sticker-pengumpul-bintang.png` — Stoples penuh bintang emas (Kuning/Oranye)
 - [x] `sticker-peneliti-hebat.png` — Kaca pembesar + bintang kecil (Hijau)
+- [x] **Lembar 15 (6 Stiker Ekstra):** `sticker-pelangi-ceria.png`, `sticker-roket-juara.png`, `sticker-kupu-kupu.png`, `sticker-kelinci-rajin.png`, `sticker-apel-pintar.png`, `sticker-balon-pesta.png`
 
-#### C.2 6 Piala & Pencapaian (Sesuai `08 - Hasil, Skor & Hadiah`)
+#### C.2 9 Piala & Pencapaian (Sesuai `08 - Hasil, Skor & Hadiah`)
 - [x] `trophy-langkah-pertama.png` — Piala emas klasik kecil + bintang (Oranye)
 - [x] `trophy-bintang-emas.png` — Medali emas dengan pita hijau (Hijau)
 - [x] `trophy-sahabat-baik.png` — Lencana pita roset hati biru (Biru)
 - [x] `trophy-penuh-semangat.png` — Kotak kado terbuka memancarkan bintang (Koral)
 - [x] `trophy-mahkota-juara.png` — Mahkota emas gemuk bertabur permata warna kategori (Kuning/Oranye)
 - [x] `trophy-kolektor-hebat.png` — Pita/plakat buku stiker bertabur bintang (Ungu)
+- [x] **Lembar 15 (3 Piala/Medali Ekstra):** `trophy-medali-perunggu.png`, `trophy-piala-bintang-ganda.png`, `trophy-plakat-kategori-lengkap.png`
 
 #### C.3 Status Terkunci & Reward Umum
 - [x] `reward-locked-badge.png` — Gembok bulat lucu warna *warm stone* `#C9BDA7` + outline `#4A2B04`
