@@ -34,17 +34,18 @@
 
 ## 2. Arsitektur 3 Layer & Struktur File FigCraft
 
-File tunggal [`design/play-to-learn.figcraft`](./design/play-to-learn.figcraft) tersusun rapi dalam **2 halaman saja**:
+File tunggal [`design/play-to-learn.figcraft`](./design/play-to-learn.figcraft) tersusun rapi dalam **10 halaman terpisah** (1 Design System + 8 halaman modul + 1 arsip prototype):
 
-1. **`01 - Design System`** *(7 board bersih tanpa tumpang tindih)*:
-   - `DS / 01 - Foundations` — palet (1 coklat tunggal `#4A2B04`), tipografi, radius, motion, aturan 80/20 & border `2px`.
-   - `DS / 02 - Components & States (v1.0)` — **13 seksi komponen visual** untuk seluruh 3 layer (termasuk Admin Core 3 warna).
-   - `DS / 04 - Pattern Tile v2 (480x480)` — pattern *seamless* acak organik dari 16 siluet aset baru.
-   - `DS / 05 - Display Font Comparison` — arsip pemilihan `Fredoka Bold`.
-   - `DS / 06 - Landing Patterns & Surface Spec` — aturan permukaan khusus Landing Page.
-   - `DS / 08 - Sky Fog Assets` — overlay kabut langit Hero & Footer.
-   - `DS / 09 - Global Asset Library` — **213 aset terpadu** (54 maskot normalisasi + 139 objek + 8 stiker + 6 piala + 3 reward + 3 lembar mewarnai) dengan kartu seragam `175 × 158 px`.
-2. **`02 - All Screens`** — seluruh layar Landing Page, Admin Panel, Prototype Snapshot Lama, dan alur Web Game tersusun 3 baris dengan banner seksi coklat `#4A2B04` *(prototype klik baru ditunda hingga desain seluruh layar fix)*.
+1. **`01 - Design System`** — `DS / 01` (Foundations), `DS / 02` (Components & States v1.0, 13 seksi), `DS / 04` (Pattern Tile v2), `DS / 06` (Landing Patterns), `DS / 08` (Sky Fog Assets), **`DS / 09` (Global Asset Library — 248 aset lengkap Lembar 1–15 + 5 latar)**.
+2. **`02 - Landing Page`** — Desktop `1440`, Tablet `1024`, Mobile `390`.
+3. **`03 - Web Game Entry`** — Splash (fog sky + wordmark Footer), Gagal Memuat, Login Akun Sekolah (Default/Error/Loading/Mobile).
+4. **`04 - Home & Menu`** — Beranda v0.5 & Modal Siapa Bermain (`MainPanel` frosted glass `#FFFBE6` `0.58` + `blur 18px`, margin `T/B 44 · L/R 48`, pad dalam `T/B 30 · L/R 38/34`).
+5. **`05 - Kategori & Level`** — Kategori 5 Domain, Daftar Permainan (meadow + frosted panel), Peta Pilih Level gaya Duolingo (meadow + frosted panel, 5 level di viewport Mobile).
+6. **`06 - Mini Games`** — 5 contoh kategori + 3 state (Benar, Belum Tepat, Overlay Jeda).
+7. **`07 - Hasil & Hadiah`** — Hasil, Leaderboard + Kosong, Koleksi Stiker, Rak Piala.
+8. **`08 - Pengaturan & Audio`** — Pengaturan (slider `−/+`), Konfirmasi Keluar, Mini Player Audio.
+9. **`09 - Admin Panel`** — 100% solid 3 warna (`#FFFBE6`, `#4A2B04`, `#FFD814` + `#E85F34` `Hapus`).
+10. **`99 - Prototype Archive`** — Snapshot `Proto /` lama.
 
 | Layer | Aplikasi / Audiens | Viewport Desain | Gaya Warna |
 | --- | --- | --- | --- |
@@ -158,7 +159,7 @@ Seluruh ekosistem (termasuk **Admin Panel**) kini memakai **2 font Google Fonts 
 - Ukuran `480 × 480 px`, *seamless* 4 sisi dengan sebaran **acak organik (*toroidal Poisson-disc*)** berisi **16 siluet aset baru** (`buku`, `bintang`, `pesawat`, `apel`, `palet`, `pelangi`, `kupu-kupu`, `kucing`, `donat`, `balon`, `matahari`, `ikan`, `hati`, `bulan`, `awan`, `pohon`) + 18 titik aksen kecil. Menggantikan pattern lama berbasis ikon Vecteezy.
 
 ### 6.2 Speech Bubble Solid Krem & Maskot Kiri Kanvas
-- **Speech Bubble:** **100% solid `#FFFBE6` borderless**, 1 path SVG utuh dengan **ekor melengkung halus ke bawah** mengarah tepat ke kepala maskot. Pembeda state cukup melalui **ikon/dot bulat kecil** — bukan mewarnai seluruh bubble.
+- **Speech Bubble:** **100% solid `#FFFBE6` dengan border coklat `#4A2B04` `2px` (`round`)**, 1 path SVG utuh dengan **ekor melengkung halus ke bawah** mengarah tepat ke kepala maskot. Pembeda state cukup melalui **ikon/dot bulat kecil** — bukan mewarnai seluruh bubble.
 - **Maskot Pendamping (kiri kanvas Mini-Game):**
   - Berada di **layer paling atas** (boleh sedikit menimpa tepi kiri kanvas agar hidup).
   - **Di-mirror horizontal** bila pose aslinya menghadap menjauhi kanvas (semua menghadap ke dalam kanvas).
@@ -193,10 +194,10 @@ Seluruh ekosistem (termasuk **Admin Panel**) kini memakai **2 font Google Fonts 
 
 ## 8. Global Asset Library (`DS / 09` & `design/assets/`)
 
-Seluruh **213 aset normalisasi** (`512×512 PNG RGBA`, *safe zone* 80%, `#FFFFFF → #FFFBE6`, outline `#4A2B04`) + mirror WebP di `design/assets-web/`:
+Seluruh **248 aset normalisasi** (`512×512 PNG RGBA`, *safe zone* 80%, `#FFFFFF → #FFFBE6`, outline `#4A2B04`) + mirror WebP di `design/assets-web/`:
 - **Maskot Utama (54 PNG)** di `design/assets/mascot-normalized/` (baseline kaki `y = 450 px`).
-- **Objek Mini-Game (139 PNG)** di `design/assets/objects/` (`cognitive 28`, `language 32`, `numeracy 14`, `creativity 21`, `social 17`, `produce 9`, `food 9`, `world 9`).
-- **Stiker (8), Piala (6, baseline `y = 460 px`), Reward/Terkunci (3), Lembar Mewarnai (3 PNG raster menunggu trace SVG berlapis).**
+- **Objek Mini-Game (160 PNG)** di `design/assets/objects/` (`cognitive 28`, `language 32`, `numeracy 23`, `creativity 27`, `social 23`, `produce 9`, `food 9`, `world 9`).
+- **Stiker (14), Piala (9, baseline `y = 460 px`), Reward/Terkunci (3), Lembar Mewarnai (3 PNG raster menunggu trace SVG berlapis), Latar Adegan (5 PNG: 4 scene 16:9 `1920×1080` + `bg-meadow-bottom.png`).**
 
 Rincian checklist & antrean Gelombang berikutnya (Lembar 12–15, SVG mewarnai, latar 16:9, audio) ada di [`docs/asset-brief.md`](./docs/asset-brief.md). Pemetaan 75 mini-game MVP ada di [`docs/game-catalog.md`](./docs/game-catalog.md).
 
